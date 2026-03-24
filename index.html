@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LAF - Ibero Puebla | Laboratorio de Arquitectura Forense</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- LOADER -->
+    <div id="loader-wrapper">
+        <div class="loader">
+            <svg class="loader-logo-svg" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="2" y="2" width="76" height="76" stroke="white" stroke-width="3" fill="none"/>
+                <rect x="12" y="12" width="56" height="56" stroke="white" stroke-width="2" fill="none"/>
+                <rect x="22" y="22" width="36" height="36" stroke="white" stroke-width="2" fill="none"/>
+                <line x1="2" y1="2" x2="22" y2="22" stroke="white" stroke-width="2"/>
+                <line x1="78" y1="2" x2="58" y2="22" stroke="white" stroke-width="2"/>
+                <line x1="2" y1="78" x2="22" y2="58" stroke="white" stroke-width="2"/>
+                <line x1="78" y1="78" x2="58" y2="58" stroke="white" stroke-width="2"/>
+            </svg>
+            <p class="loader-text">Laboratorio de Arquitectura Forense</p>
+        </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar-sticky" id="navbar">
+        <div class="nav-container">
+            <a href="#inicio" class="nav-brand">
+                <svg class="nav-logo-svg" viewBox="0 0 40 40" fill="none">
+                    <rect x="1" y="1" width="38" height="38" stroke="currentColor" stroke-width="2" fill="none"/>
+                    <rect x="7" y="7" width="26" height="26" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                    <rect x="13" y="13" width="14" height="14" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                    <line x1="1" y1="1" x2="13" y2="13" stroke="currentColor" stroke-width="1.5"/>
+                    <line x1="39" y1="1" x2="27" y2="13" stroke="currentColor" stroke-width="1.5"/>
+                    <line x1="1" y1="39" x2="13" y2="27" stroke="currentColor" stroke-width="1.5"/>
+                    <line x1="39" y1="39" x2="27" y2="27" stroke="currentColor" stroke-width="1.5"/>
+                </svg>
+                <span>LAF IBERO PUEBLA</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#forense">Arq. Forense</a></li>
+                <li><a href="#mision">Misión</a></li>
+                <li><a href="#metodologia">Metodología</a></li>
+                <li><a href="#desapariciones">Desapariciones</a></li>
+                <li><a href="#atoyac">Atoyac</a></li>
+                <li><a href="#prototipos">Prototipos</a></li>
+                <li><a href="#objetivos">Objetivos</a></li>
+            </ul>
+            <button class="nav-hamburger" id="hamburger" aria-label="Menú">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- MOBILE MENU -->
+    <div class="mobile-menu" id="mobileMenu">
+        <ul>
+            <li><a href="#inicio" onclick="closeMobileMenu()">Inicio</a></li>
+            <li><a href="#forense" onclick="closeMobileMenu()">Arq. Forense</a></li>
+            <li><a href="#mision" onclick="closeMobileMenu()">Misión</a></li>
+            <li><a href="#metodologia" onclick="closeMobileMenu()">Metodología</a></li>
+            <li><a href="#desapariciones" onclick="closeMobileMenu()">Desapariciones</a></li>
+            <li><a href="#atoyac" onclick="closeMobileMenu()">Atoyac</a></li>
+            <li><a href="#prototipos" onclick="closeMobileMenu()">Prototipos</a></li>
+            <li><a href="#objetivos" onclick="closeMobileMenu()">Objetivos</a></li>
+        </ul>
+    </div>
+
+    <!-- ===== SECCIÓN 1: HERO / INTRO ===== -->
+    <header id="inicio" class="section-hero">
+        <div class="hero-bg-decoration">
+            <div class="geo-line geo-1"></div>
+            <div class="geo-line geo-2"></div>
+            <div class="geo-line geo-3"></div>
+            <div class="geo-block geo-block-left"></div>
+        </div>
+
+        <div class="hero-content">
+            <div class="hero-logos" data-aos="fade-down" data-aos-duration="1000">
+                <!-- LAF Logo SVG inline -->
+                <div class="logo-laf-wrap">
+                    <svg viewBox="0 0 120 120" class="logo-laf-svg" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="3" y="3" width="114" height="114" stroke="#A31D21" stroke-width="5" fill="none"/>
+                        <rect x="18" y="18" width="84" height="84" stroke="#A31D21" stroke-width="4" fill="none"/>
+                        <rect x="33" y="33" width="54" height="54" stroke="#A31D21" stroke-width="3" fill="none"/>
+                        <line x1="3" y1="3" x2="33" y2="33" stroke="#A31D21" stroke-width="3"/>
+                        <line x1="117" y1="3" x2="87" y2="33" stroke="#A31D21" stroke-width="3"/>
+                        <line x1="3" y1="117" x2="33" y2="87" stroke="#A31D21" stroke-width="3"/>
+                        <line x1="117" y1="117" x2="87" y2="87" stroke="#A31D21" stroke-width="3"/>
+                    </svg>
+                    <div class="logo-laf-text">
+                        <span>Laboratorio</span>
+                        <span>de Arquitectura</span>
+                        <span>Forense</span>
+                    </div>
+                </div>
+                <div class="logo-ibero-wrap">
+                    <span class="ibero-big">IBERO</span>
+                    <span class="ibero-sub">PUEBLA ®</span>
+                </div>
+            </div>
+
+            <div class="hero-text" data-aos="fade-up" data-aos-delay="300">
+                <p>El <strong>LAF</strong> de la <span class="red-text">Universidad Iberoamericana Puebla</span>, es una unidad de investigación, orientada al: <em>análisis, interpretación, visualización, rememoración, representación y predicción forense de prácticas</em>, así como de estructuras y dinámicas subyacentes que generan graves violaciones de derechos humanos, vulnerabilidades y violencia medioambiental, mediante la convergencia transdisciplinar de enfoques y recursos teóricos, metodológicos, técnicos y tecnológicos, procedentes de las ciencias sociales, ambientales, del diseño, de la comunicación, así como de la investigación y representación artística.</p>
+            </div>
+
+            <div class="hero-scroll" data-aos="fade-up" data-aos-delay="600">
+                <a href="#forense" class="scroll-arrow">
+                    <svg viewBox="0 0 24 24" width="28" height="28"><path d="M12 5v14M5 12l7 7 7-7" stroke="#A31D21" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== SECCIÓN 2: FORENSIC ARCHITECTURE (PARALLAX) ===== -->
+    <section id="forense" class="parallax-section">
+        <div class="parallax-bg" id="parallax1" style="background: url('https://images.unsplash.com/photo-1524661135-423995f22d0b?w=1800&q=80') center/cover no-repeat;"></div>
+        <div class="parallax-overlay"></div>
+        <div class="parallax-label">
+            <span>Forensic</span>
+            <span>Architecture</span>
+        </div>
+    </section>
+
+    <section class="content-after-parallax">
+        <div class="two-col-text" data-aos="fade-up">
+            <div class="col-text">
+                <p>De manera específica, el <strong>LAF</strong> se dedica a la producción de diversas modalidades de visualización de datos y reconstrucción narrativa de casos de violencia y fenómenos socioambientales. Tanto con proyectos propios como en colaboración con instancias académicas, organizaciones y colectivos de la sociedad civil, instituciones públicas, entre otras.</p>
+                <p>El laboratorio busca que a través de estas reconstrucciones sea posible entregar a las víctimas, familias, colectivos y autoridades herramientas para exigir justicia o dignificar los casos y a sus víctimas, para contraponerse ante la normalización social de la violencia.</p>
+            </div>
+            <div class="col-text">
+                <p>La arquitectura forense (AF) es un campo de conocimiento emergente que se orienta a recrear eventos del pasado donde han acontecido violencias, retomando las metodologías de pensamiento, representación gráfica y creación arquitectónica.</p>
+                <p>Este surge desde el 2010 bajo la dirección del arquitecto Eyal Weizman y la artista Susan Schuppli con sede en la Universidad de Goldsmiths, Londres.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SECCIÓN 3: MISIÓN / VISIÓN ===== -->
+    <section id="mision" class="section-mision">
+        <div class="mision-content">
+            <div class="mision-logo-col" data-aos="fade-right">
+                <svg viewBox="0 0 120 120" class="logo-laf-svg-sm" fill="none">
+                    <rect x="3" y="3" width="114" height="114" stroke="#A31D21" stroke-width="5" fill="none"/>
+                    <rect x="18" y="18" width="84" height="84" stroke="#A31D21" stroke-width="4" fill="none"/>
+                    <rect x="33" y="33" width="54" height="54" stroke="#A31D21" stroke-width="3" fill="none"/>
+                    <line x1="3" y1="3" x2="33" y2="33" stroke="#A31D21" stroke-width="3"/>
+                    <line x1="117" y1="3" x2="87" y2="33" stroke="#A31D21" stroke-width="3"/>
+                    <line x1="3" y1="117" x2="33" y2="87" stroke="#A31D21" stroke-width="3"/>
+                    <line x1="117" y1="117" x2="87" y2="87" stroke="#A31D21" stroke-width="3"/>
+                </svg>
+                <p class="logo-laf-text-sm">Laboratorio<br>de Arquitectura<br>Forense</p>
+            </div>
+
+            <div class="mision-text-col" data-aos="fade-up" data-aos-delay="100">
+                <h2 class="red-title">Misión</h2>
+                <p>El Laboratorio de Arquitectura Forense, en el marco de la misión de la Universidad Iberoamericana Puebla, busca generar conocimiento riguroso, innovador y transformador sobre las dinámicas y estructuras que subyacen a las violaciones de derechos humanos, la violencia medioambiental y la exclusión social.</p>
+                <p>A través de enfoques transdisciplinarios, metodologías de análisis forense y recursos narrativos transmedia, el Laboratorio trabaja para visibilizar las luchas de las comunidades afectadas y contribuir a una sociedad más justa, solidaria y sostenible.</p>
+            </div>
+
+            <div class="mision-text-col" data-aos="fade-up" data-aos-delay="200">
+                <h2 class="red-title">Visión</h2>
+                <p>Ser un referente académico y social en la investigación y representación forense de problemas estructurales y de derechos humanos en Latinoamérica, reconocidos por nuestro compromiso con la justicia, la innovación y la excelencia académica.</p>
+                <p>Aspiramos a construir un espacio donde la ciencia, el arte y la tecnología converjan para inspirar y promover el cambio social, involucrando a estudiantes, académicos y comunidades en la creación de un conocimiento que transforme realidades.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PARALLAX 2: CUENCA AERIAL -->
+    <div class="parallax-thin" id="parallax2" style="background: url('https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=1800&q=80') center/cover no-repeat fixed;"></div>
+
+    <!-- ===== SECCIÓN 4: LABORATORIO COMO ESPACIO ===== -->
+    <section class="section-lab-espacio">
+        <div class="lab-left" data-aos="fade-right">
+            <svg viewBox="0 0 120 120" class="logo-laf-svg-sm" fill="none">
+                <rect x="3" y="3" width="114" height="114" stroke="#A31D21" stroke-width="5" fill="none"/>
+                <rect x="18" y="18" width="84" height="84" stroke="#A31D21" stroke-width="4" fill="none"/>
+                <rect x="33" y="33" width="54" height="54" stroke="#A31D21" stroke-width="3" fill="none"/>
+                <line x1="3" y1="3" x2="33" y2="33" stroke="#A31D21" stroke-width="3"/>
+                <line x1="117" y1="3" x2="87" y2="33" stroke="#A31D21" stroke-width="3"/>
+                <line x1="3" y1="117" x2="33" y2="87" stroke="#A31D21" stroke-width="3"/>
+                <line x1="117" y1="117" x2="87" y2="87" stroke="#A31D21" stroke-width="3"/>
+            </svg>
+            <p class="logo-laf-text-sm">Laboratorio<br>de Arquitectura<br>Forense</p>
+        </div>
+        <div class="lab-right" data-aos="fade-left">
+            <blockquote>
+                <p>Entendemos a un laboratorio, como un espacio de carácter experimental para estudiar y aprender de manera colectiva y desjerarquizada.</p>
+                <p>Momentos de encuentro para con-movernos, donde coexisten diversos saberes y haceres.</p>
+            </blockquote>
+        </div>
+    </section>
+
+    <!-- ===== SECCIÓN 5: METODOLOGÍA ===== -->
+    <section id="metodologia" class="section-metodologia">
+        <div class="met-intro" data-aos="fade-up">
+            <p>Nuestro esquema de trabajo establece una convergencia tanto disciplinar como metodológica, en la que incorporamos las ciencias sociales, ambientales, el diseño, la comunicación, así como la investigación y representación artística.</p>
+            <p>A su vez, para profundizar en los casos es necesario un tratamiento forense integral para la información. De tal modo, no sólo tomamos referencias metodológicas de la arquitectura forense, sino también de las visiones: <em>Informática, Arqueológica, Antropológica, Sistémica, Reconstructiva y Prospectiva forense.</em></p>
+        </div>
+
+        <div class="met-diagram" data-aos="fade-up" data-aos-delay="200">
+            <!-- Layers diagram -->
+            <div class="layers-container">
+                <div class="layer" data-layer="6" data-aos="fade-right" data-aos-delay="100">
+                    <div class="layer-bar"></div>
+                    <span class="layer-label">ANÁLISIS</span>
+                </div>
+                <div class="layer" data-layer="5" data-aos="fade-right" data-aos-delay="200">
+                    <div class="layer-bar"></div>
+                    <span class="layer-label">INTERPRETACIÓN</span>
+                </div>
+                <div class="layer" data-layer="4" data-aos="fade-right" data-aos-delay="300">
+                    <div class="layer-bar"></div>
+                    <span class="layer-label">VISUALIZACIÓN</span>
+                </div>
+                <div class="layer" data-layer="3" data-aos="fade-right" data-aos-delay="400">
+                    <div class="layer-bar"></div>
+                    <span class="layer-label">REMEMORACIÓN</span>
+                </div>
+                <div class="layer" data-layer="2" data-aos="fade-right" data-aos-delay="500">
+                    <div class="layer-bar"></div>
+                    <span class="layer-label">REPRESENTACIÓN</span>
+                </div>
+                <div class="layer" data-layer="1" data-aos="fade-right" data-aos-delay="600">
+                    <div class="layer-bar"></div>
+                    <span class="layer-label">PREDICCIÓN</span>
+                </div>
+            </div>
+
+            <div class="met-text-right" data-aos="fade-left" data-aos-delay="300">
+                <h2 class="red-title">Nuestra metodología</h2>
+                <p>El LAF trabaja con una metodología que le permite regular el alcance, la profundidad y las evidencias generadas dependiendo de cada caso o fenómeno en específico.</p>
+                <p>Se trata de una metodología orientada a la democratización interescalar de la información. A través de la construcción de productos visuales antológicos que pueden ser valiosos como productos aislados para responder cuestionamientos detonantes o utilizarse para construir herramientas de visualización compleja con un propósito comunicativo claro: narrar un caso desde cierta perspectiva o visualizar sistemas complejos.</p>
+                <div class="met-steps">
+                    <span class="step-pill">Análisis</span>
+                    <span class="step-pill">Interpretación</span>
+                    <span class="step-pill">Visualización</span>
+                    <span class="step-pill">Rememoración</span>
+                    <span class="step-pill">Representación</span>
+                    <span class="step-pill">Predicción</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Escala MACRO / MESO / MICRO -->
+        <div class="escalas-container" data-aos="fade-up" data-aos-delay="200">
+            <div class="escala-card" onclick="selectEscala(this, 'macro')">
+                <div class="escala-num">01</div>
+                <h3>MACRO</h3>
+                <p>Análisis estructural de procesos sociohistóricos del fenómeno. Se enfoca en las dinámicas de gran escala.</p>
+            </div>
+            <div class="escala-card" onclick="selectEscala(this, 'meso')">
+                <div class="escala-num">02</div>
+                <h3>MESO</h3>
+                <p>Patrones regionales de los fenómenos. Identificación de corredores de violencia y vulnerabilidad territorial.</p>
+            </div>
+            <div class="escala-card" onclick="selectEscala(this, 'micro')">
+                <div class="escala-num">03</div>
+                <h3>MICRO</h3>
+                <p>Casos emblemáticos que den cuenta de las características de los fenómenos a nivel local y comunitario.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PARALLAX 3: ENFOQUE ===== -->
+    <section class="parallax-section parallax-enfoque" id="parallax3">
+        <div class="parallax-bg" style="background: url('https://images.unsplash.com/photo-1508739773434-c26b3d09e071?w=1800&q=80') center/cover no-repeat;"></div>
+        <div class="parallax-overlay dark"></div>
+        <div class="parallax-caption" data-aos="fade-up">
+            <div class="caption-badge">¿Un enfoque o una metodología forense?</div>
+        </div>
+    </section>
+
+    <!-- ===== SECCIÓN 6: DESAPARICIONES ===== -->
+    <section id="desapariciones" class="section-investigacion">
+        <div class="inv-header" data-aos="fade-up">
+            <div class="inv-line"></div>
+            <div class="inv-title-block">
+                <span class="inv-label">INVESTIGACIÓN</span>
+                <h2>Plataforma Desapariciones</h2>
+            </div>
+        </div>
+
+        <div class="inv-content">
+            <div class="inv-col" data-aos="fade-right">
+                <p class="red-text bold-text">Caracterización multidimensional y representación de la desaparición de personas en el estado de Puebla a través de una plataforma de visualización multimedia.</p>
+
+                <h4 class="red-text">Objetivo</h4>
+                <p>Caracterizar, analizar y mapear patrones de desaparición de personas y su relación con economías extractivistas, sistemas de gobernanza y entramados de macrocriminalidad, en tres escalas territoriales interconectadas.</p>
+                <p>Desarrollar, con base en la información generada, reconstrucciones visuales y narrativas interactivas que permitan describir e interpretar, desde las metodologías de análisis forense, los casos de la desaparición de personas.</p>
+
+                <h4 class="red-text">Vulneración de la vida y la integridad personal</h4>
+                <ul class="clean-list">
+                    <li>Homicidio doloso total</li>
+                    <li>Homicidio doloso con arma de fuego</li>
+                    <li>Feminicidio</li>
+                    <li>Masacres</li>
+                    <li>Ejecución extrajudicial</li>
+                    <li>Desaparición de personas</li>
+                    <li>Otros actos represivos por fuerzas del Estado</li>
+                </ul>
+
+                <h4 class="red-text">Vulneración de la libertad personal</h4>
+                <ul class="clean-list">
+                    <li>Secuestro (extorsivo, express, otros)</li>
+                    <li>Corrupción, Tráfico de menores y rapto</li>
+                    <li>Trata y tráfico de personas</li>
+                </ul>
+            </div>
+
+            <div class="inv-col" data-aos="fade-left">
+                <h4 class="red-text">Supuestos</h4>
+                <p>Se elaboró una metodología de acopio, sistematización e interpretación de información asociada a la desaparición de personas. Con base en información estadística (RNPDNO, FGE) y hemerográfica, se sistematizó información de la casuística de desaparición de personas en el estado de Puebla en una línea de tiempo de 10 años.</p>
+                <p>Se revelaron aglomeraciones territoriales diferenciadas, que dieron lugar a la identificación de 7 áreas o "corredores de desaparición" conformadas por conjuntos de municipios.</p>
+
+                <div id="map" class="map-box"></div>
+
+                <h4 class="red-text" style="margin-top:30px;">Vulneración a la libertad y seguridad sexual</h4>
+                <ul class="clean-list">
+                    <li>Violencia familiar</li>
+                    <li>Abuso y acoso sexual</li>
+                    <li>Violación simple y equiparada</li>
+                </ul>
+
+                <h4 class="red-text">Delitos vinculados a producción, tráfico y distribución de drogas</h4>
+                <ul class="clean-list">
+                    <li>Laboratorios y sembradíos</li>
+                    <li>Narcomenudeo</li>
+                    <li>Tráfico de drogas, armas</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SECCIÓN 7: CUENCA ATOYAC ===== -->
+    <section id="atoyac" class="section-atoyac">
+        <div class="atoyac-header" data-aos="fade-up">
+            <span class="inv-label">INVESTIGACIÓN</span>
+            <h2>Plataforma Cuenca del Atoyac</h2>
+        </div>
+
+        <div class="atoyac-content">
+            <div class="atoyac-map-col" data-aos="fade-right">
+                <!-- Zona map placeholder with styled SVG -->
+                <div class="map-placeholder-atoyac">
+                    <svg viewBox="0 0 400 500" width="100%" style="max-width:400px;">
+                        <rect width="400" height="500" fill="#e8e0d8"/>
+                        <!-- Simplified zones -->
+                        <path d="M80,100 L180,80 L240,130 L220,200 L160,220 L100,180Z" fill="#c8b89a" stroke="#8B5A2B" stroke-width="1.5"/>
+                        <path d="M100,180 L160,220 L140,300 L90,290 L70,240Z" fill="#b8a882" stroke="#8B5A2B" stroke-width="1.5"/>
+                        <path d="M140,300 L200,280 L230,340 L180,380 L130,360Z" fill="#c8c0a8" stroke="#8B5A2B" stroke-width="1.5"/>
+                        <path d="M200,280 L270,260 L290,320 L250,360 L200,340Z" fill="#d4c8b0" stroke="#8B5A2B" stroke-width="1.5"/>
+                        <path d="M230,200 L310,190 L320,270 L260,280 L230,240Z" fill="#b8b090" stroke="#8B5A2B" stroke-width="1.5"/>
+                        <text x="130" y="165" font-size="11" fill="#5a3a1a" font-weight="bold">Zona 1</text>
+                        <text x="95" y="240" font-size="11" fill="#5a3a1a" font-weight="bold">Zona 2</text>
+                        <text x="155" y="330" font-size="11" fill="#5a3a1a" font-weight="bold">Zona 3</text>
+                        <text x="215" y="315" font-size="11" fill="#5a3a1a" font-weight="bold">Zona 4</text>
+                        <text x="255" y="240" font-size="11" fill="#5a3a1a" font-weight="bold">Zona 5</text>
+                        <text x="200" y="370" font-size="11" fill="#5a3a1a" font-weight="bold">Zona 6</text>
+                        <!-- Blue border line -->
+                        <path d="M60,80 L310,70 L330,280 L290,400 L70,410 L50,200Z" fill="none" stroke="#3a7abf" stroke-width="2.5" stroke-dasharray="8,4"/>
+                        <!-- Puebla label -->
+                        <text x="210" y="390" font-size="12" fill="#A31D21" font-weight="bold">Puebla</text>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="atoyac-text-col" data-aos="fade-left">
+                <p class="red-text bold-text">Transformaciones territoriales de la Cuenca del Alto Atoyac y sus impactos medioambientales y a la salud</p>
+
+                <h4 class="red-text">Objetivo</h4>
+                <p>Caracterizar las transformaciones socioterritoriales de la CAA y las dinámicas subsecuentes, identificando las especificidades en las distintas subzonas que integran la Cuenca para identificar los patrones diferenciales de carácter socioeconómico, de disposición de equipamientos y servicios y los relativos a la generación de impactos ambientales y a la salud humana.</p>
+
+                <p>Producir evidencia empírica de impactos ambientales y a la salud a partir del análisis y representación de casos emblemáticos y elaborar escenarios predictivos.</p>
+
+                <p>Documentar e identificar las fallas institucionales en materia de regulación y las discapacidades institucionales para la producción de acciones de mitigación de los impactos ambientales y de atención a la salud en la CAA.</p>
+
+                <h4 class="red-text">Resultados en proceso</h4>
+                <ul class="clean-list">
+                    <li>Identificación de procesos de transformación territorial (urbanización, implantación industrial, actividades forestales, agropecuarias).</li>
+                    <li>Propuesta de áreas microregionales.</li>
+                    <li>Primera cartografía de identificación de áreas.</li>
+                    <li>Una vez establecidos acuerdos de trabajo, se avanzará en la caracterización y visualización.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SECCIÓN 8: PROTOTIPOS ===== -->
+    <section id="prototipos" class="section-prototipos">
+        <div class="proto-header" data-aos="fade-up">
+            <span class="inv-label">INVESTIGACIÓN</span>
+            <h2>Prototipos</h2>
+        </div>
+        <div class="proto-grid">
+            <div class="proto-card" data-aos="fade-up" data-aos-delay="0">
+                <div class="proto-img-wrap" style="background:#1a1a2e;">
+                    <div class="proto-img-placeholder">
+                        <svg viewBox="0 0 200 140" width="100%">
+                            <rect width="200" height="140" fill="#1a1a2e"/>
+                            <text x="20" y="50" font-size="10" fill="white" font-weight="bold">Memorias del primer encuentro</text>
+                            <text x="20" y="65" font-size="10" fill="white">interuniversitario de</text>
+                            <text x="20" y="80" font-size="10" fill="white">arquitectura forense.</text>
+                            <text x="20" y="110" font-size="9" fill="#aaa">Perspectivas disciplinares para</text>
+                            <text x="20" y="122" font-size="9" fill="#aaa">la búsqueda de la verdad</text>
+                        </svg>
+                    </div>
+                </div>
+                <p>Memorias del encuentro interuniversitario de AF</p>
+            </div>
+            <div class="proto-card" data-aos="fade-up" data-aos-delay="80">
+                <div class="proto-img-wrap" style="background:#8B1A1A;">
+                    <div class="proto-img-placeholder">
+                        <svg viewBox="0 0 200 140" width="100%">
+                            <rect width="200" height="140" fill="#8B1A1A"/>
+                            <text x="20" y="40" font-size="9" fill="white">Metodología de diseño para la</text>
+                            <text x="20" y="53" font-size="9" fill="white">visualización de datos en la</text>
+                            <text x="20" y="66" font-size="9" fill="white">búsqueda de la verdad</text>
+                            <text x="20" y="80" font-size="9" fill="#ffaaaa">para la justicia</text>
+                        </svg>
+                    </div>
+                </div>
+                <p>Metodología de diseño para visualización de datos</p>
+            </div>
+            <div class="proto-card" data-aos="fade-up" data-aos-delay="160">
+                <div class="proto-img-wrap" style="background:#ddd;">
+                    <div class="proto-img-placeholder">
+                        <svg viewBox="0 0 200 140" width="100%">
+                            <rect width="200" height="140" fill="#eee"/>
+                            <text x="30" y="70" font-size="22" fill="#A31D21" font-weight="900">¿DÓNDE</text>
+                            <text x="30" y="100" font-size="22" fill="#A31D21" font-weight="900">ESTÁN?</text>
+                        </svg>
+                    </div>
+                </div>
+                <p>Tejiendo Memoria</p>
+            </div>
+            <div class="proto-card" data-aos="fade-up" data-aos-delay="240">
+                <div class="proto-img-wrap" style="background:#111;">
+                    <div class="proto-img-placeholder">
+                        <svg viewBox="0 0 200 140" width="100%">
+                            <rect width="200" height="140" fill="#111"/>
+                            <circle cx="100" cy="70" r="40" fill="none" stroke="#666" stroke-width="1"/>
+                            <circle cx="100" cy="70" r="5" fill="#A31D21"/>
+                        </svg>
+                    </div>
+                </div>
+                <p>Eventos Desapariciones</p>
+            </div>
+            <div class="proto-card" data-aos="fade-up" data-aos-delay="80">
+                <div class="proto-img-wrap" style="background:#222;">
+                    <div class="proto-img-placeholder">
+                        <svg viewBox="0 0 200 140" width="100%">
+                            <rect width="200" height="140" fill="#222"/>
+                            <text x="20" y="55" font-size="28" fill="#A31D21" font-weight="900">#01</text>
+                            <text x="20" y="80" font-size="10" fill="white">2024</text>
+                            <text x="20" y="100" font-size="10" fill="#aaa">Probable Feminicidio</text>
+                        </svg>
+                    </div>
+                </div>
+                <p>Feminicidios Puebla 2024</p>
+            </div>
+            <div class="proto-card" data-aos="fade-up" data-aos-delay="160">
+                <div class="proto-img-wrap" style="background:#c8b89a;">
+                    <div class="proto-img-placeholder">
+                        <svg viewBox="0 0 200 140" width="100%">
+                            <rect width="200" height="140" fill="#c8b89a"/>
+                            <rect x="60" y="30" width="80" height="80" rx="4" fill="#8B7355" opacity="0.6"/>
+                            <text x="65" y="80" font-size="11" fill="white">Cerocahui</text>
+                        </svg>
+                    </div>
+                </div>
+                <p>Mártires de Cerocahui</p>
+            </div>
+            <div class="proto-card" data-aos="fade-up" data-aos-delay="240">
+                <div class="proto-img-wrap" style="background:#eee;">
+                    <div class="proto-img-placeholder">
+                        <svg viewBox="0 0 200 140" width="100%">
+                            <rect width="200" height="140" fill="#f5f5f5"/>
+                            <rect x="10" y="10" width="180" height="120" rx="2" fill="white" stroke="#ddd" stroke-width="1"/>
+                            <circle cx="50" cy="70" r="3" fill="#A31D21"/>
+                            <circle cx="90" cy="50" r="3" fill="#A31D21"/>
+                            <circle cx="130" cy="80" r="3" fill="#A31D21"/>
+                            <circle cx="70" cy="90" r="3" fill="#A31D21"/>
+                            <circle cx="160" cy="45" r="3" fill="#A31D21"/>
+                            <path d="M20 100 Q80 70 160 40" stroke="#aaa" stroke-width="1" fill="none"/>
+                        </svg>
+                    </div>
+                </div>
+                <p>#NiUnaMás — Memoria, verdad y justicia</p>
+            </div>
+            <div class="proto-card" data-aos="fade-up" data-aos-delay="0">
+                <div class="proto-img-wrap" style="background:#c8e0c0;">
+                    <div class="proto-img-placeholder">
+                        <svg viewBox="0 0 200 140" width="100%">
+                            <rect width="200" height="140" fill="#d0e8d0"/>
+                            <circle cx="70" cy="65" r="15" fill="#A31D21" opacity="0.6"/>
+                            <circle cx="110" cy="50" r="20" fill="#A31D21" opacity="0.4"/>
+                            <circle cx="150" cy="75" r="12" fill="#A31D21" opacity="0.5"/>
+                            <text x="20" y="125" font-size="9" fill="#333">Violencias Puebla</text>
+                        </svg>
+                    </div>
+                </div>
+                <p>Violencias Puebla - Registro de incidentes</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PARALLAX 4: IBERO CAMPUS ===== -->
+    <section class="parallax-section parallax-campus" id="parallax4">
+        <div class="parallax-bg" style="background: url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=1800&q=80') center/cover no-repeat;"></div>
+        <div class="parallax-overlay red-overlay"></div>
+        <div class="parallax-center-logo" data-aos="fade-up">
+            <svg viewBox="0 0 120 120" class="logo-laf-svg-white" fill="none">
+                <rect x="3" y="3" width="114" height="114" stroke="white" stroke-width="5" fill="none"/>
+                <rect x="18" y="18" width="84" height="84" stroke="white" stroke-width="4" fill="none"/>
+                <rect x="33" y="33" width="54" height="54" stroke="white" stroke-width="3" fill="none"/>
+                <line x1="3" y1="3" x2="33" y2="33" stroke="white" stroke-width="3"/>
+                <line x1="117" y1="3" x2="87" y2="33" stroke="white" stroke-width="3"/>
+                <line x1="3" y1="117" x2="33" y2="87" stroke="white" stroke-width="3"/>
+                <line x1="117" y1="117" x2="87" y2="87" stroke="white" stroke-width="3"/>
+            </svg>
+            <div class="white-title-block">
+                <p>Laboratorio</p>
+                <p>de Arquitectura</p>
+                <p>Forense</p>
+            </div>
+        </div>
+        <!-- Architectural overlay lines -->
+        <div class="arch-lines">
+            <svg viewBox="0 0 800 300" preserveAspectRatio="none" width="100%" height="100%" style="position:absolute;top:0;left:0;opacity:0.3;">
+                <line x1="200" y1="0" x2="200" y2="300" stroke="white" stroke-width="1"/>
+                <line x1="300" y1="0" x2="300" y2="300" stroke="white" stroke-width="1"/>
+                <line x1="400" y1="0" x2="400" y2="300" stroke="white" stroke-width="1"/>
+                <line x1="500" y1="0" x2="500" y2="300" stroke="white" stroke-width="1"/>
+                <line x1="600" y1="0" x2="600" y2="300" stroke="white" stroke-width="1"/>
+                <line x1="100" y1="0" x2="700" y2="300" stroke="white" stroke-width="1"/>
+                <line x1="700" y1="0" x2="100" y2="300" stroke="white" stroke-width="1"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- ===== SECCIÓN 9: OBJETIVOS ESTRATÉGICOS ===== -->
+    <section id="objetivos" class="section-objetivos">
+        <div class="obj-split">
+            <div class="obj-red-side" data-aos="fade-right">
+                <h2>OBJETIVOS<br>ESTRATÉGICOS</h2>
+                <div class="obj-block">
+                    <h3>Innovación en Metodologías y Herramientas de Visualización Forense</h3>
+                    <ul>
+                        <li>Desarrollar y aplicar tecnologías emergentes de análisis y visualización forense (realidad aumentada, mapas interactivos, bases de datos visuales).</li>
+                        <li>Investigar y experimentar con narrativas transmedia para representar de forma comprensible e impactante las dinámicas de vulnerabilidad y resistencia.</li>
+                    </ul>
+                </div>
+                <div class="obj-block">
+                    <h3>Incidencia en Políticas Públicas y Acciones Comunitarias</h3>
+                    <ul>
+                        <li>Generar información y análisis que informen a tomadores de decisiones y promuevan políticas públicas inclusivas y justas.</li>
+                        <li>Colaborar en la creación de propuestas de intervención para la construcción de resiliencia y transformación social.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="obj-white-side" data-aos="fade-left">
+                <div class="obj-item" data-aos="fade-up" data-aos-delay="100">
+                    <h3 class="red-text">Reconstrucciones y Modelos 3D</h3>
+                    <p><strong>Modelos tridimensionales del territorio:</strong> Usar técnicas de fotogrametría o modelado digital para crear reconstrucciones 3D del paisaje a lo largo del tiempo.</p>
+                    <p><strong>Simulaciones:</strong> Modelos que visualicen los cambios de patrones, destacando la relación entre la urbanización y otros factores del territorio.</p>
+                    <p><strong>Simulaciones del flujo hídrico:</strong> Modelos que visualicen los cambios en los patrones del agua a lo largo de la cuenca.</p>
+                </div>
+                <hr class="red-divider">
+                <div class="obj-item" data-aos="fade-up" data-aos-delay="200">
+                    <h3 class="red-text">Mapas Interactivos y Cartografías Forenses</h3>
+                    <p><strong>SIG:</strong> Sistemas de información geográfica interactivos que muestren las transformaciones territoriales.</p>
+                    <p><strong>Capas temáticas:</strong> Representación visual de cómo cada uno de los factores está interconectado.</p>
+                    <p><strong>Narrativas geográficas:</strong> Mapas con historias y testimonios de las comunidades afectadas.</p>
+                </div>
+                <hr class="red-divider">
+                <div class="obj-item" data-aos="fade-up" data-aos-delay="300">
+                    <h3 class="red-text">Visualización de Datos Dinámica</h3>
+                    <p><strong>Dashboards interactivos:</strong> Herramientas visuales que muestren en tiempo real la evolución de indicadores clave con datos abiertos.</p>
+                    <p><strong>Modelos predictivos visuales:</strong> Simulaciones para mostrar cómo se espera que continúe el escenario si no se toman medidas.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Objetivos Específicos segunda parte -->
+        <div class="obj-split obj-split-inverse" data-aos="fade-up">
+            <div class="obj-white-side" data-aos="fade-right">
+                <div class="obj-item">
+                    <h3 class="red-text">Rutas de Acción y Estrategias de Incidencia</h3>
+                    <p><strong>Propuestas de Acción Coordinada:</strong> Diseñar planes de acción conjunta que incluyan medidas de intervención ambiental, estrategias de atención a la salud y mecanismos de monitoreo social.</p>
+                    <p><strong>Estrategias Legales Basadas en Evidencia:</strong> Proveer a defensores de derechos humanos con análisis forenses que respalden demandas judiciales.</p>
+                </div>
+                <hr class="red-divider">
+                <div class="obj-item">
+                    <h3 class="red-text">Recomendaciones de Políticas Públicas</h3>
+                    <p><strong>Guías de Políticas Ambientales y de Salud:</strong> Publicaciones que presenten recomendaciones claras para autoridades locales y nacionales.</p>
+                    <p><strong>Análisis de Políticas Existentes:</strong> Evaluar el marco normativo actual y su implementación para identificar vacíos legales o fallas en su ejecución.</p>
+                </div>
+                <hr class="red-divider">
+                <div class="obj-item">
+                    <h3 class="red-text">Material y divulgación</h3>
+                    <p><strong>Divulgación de Conocimientos:</strong> Crear una plataforma de divulgación que comunique de manera accesible los hallazgos del Laboratorio a públicos diversos.</p>
+                    <p><strong>Narrativas Transmedia:</strong> Crear narrativas (documentales, series web, infografías interactivas y simulaciones) que sensibilicen al público.</p>
+                </div>
+            </div>
+
+            <div class="obj-red-side" data-aos="fade-left">
+                <h2>Objetivos<br>Específicos</h2>
+                <div class="obj-block">
+                    <h3>Producción y Difusión de Conocimiento Transdisciplinario</h3>
+                    <ul>
+                        <li>Desarrollar investigaciones de alta calidad que combinen enfoques de ciencias sociales, diseño, tecnología y comunicación.</li>
+                        <li>Publicar y difundir resultados en formatos accesibles y variados que lleguen tanto a la academia como a las comunidades.</li>
+                    </ul>
+                </div>
+                <div class="obj-block">
+                    <h3>Formación de Profesionales Comprometidos y Críticos</h3>
+                    <ul>
+                        <li>Diseñar programas de formación que capaciten a estudiantes y profesionales en metodologías forenses.</li>
+                        <li>Desarrollar competencias en uso de tecnologías avanzadas para análisis y visualización de datos.</li>
+                    </ul>
+                </div>
+                <div class="obj-block">
+                    <h3>Colaboración y Vinculación Comunitaria</h3>
+                    <ul>
+                        <li>Fomentar alianzas estratégicas con organizaciones sociales, comunidades locales e instituciones académicas.</li>
+                        <li>Diseñar proyectos participativos en los que las comunidades contribuyan a la recolección e interpretación de datos.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <svg viewBox="0 0 120 120" class="footer-logo" fill="none">
+                <rect x="3" y="3" width="114" height="114" stroke="white" stroke-width="5" fill="none"/>
+                <rect x="18" y="18" width="84" height="84" stroke="white" stroke-width="4" fill="none"/>
+                <rect x="33" y="33" width="54" height="54" stroke="white" stroke-width="3" fill="none"/>
+                <line x1="3" y1="3" x2="33" y2="33" stroke="white" stroke-width="3"/>
+                <line x1="117" y1="3" x2="87" y2="33" stroke="white" stroke-width="3"/>
+                <line x1="3" y1="117" x2="33" y2="87" stroke="white" stroke-width="3"/>
+                <line x1="117" y1="117" x2="87" y2="87" stroke="white" stroke-width="3"/>
+            </svg>
+            <blockquote class="footer-quote">
+                "Momentos de encuentro para con-movernos, donde coexisten diversos saberes y haceres."
+            </blockquote>
+            <p class="footer-credits">Laboratorio de Arquitectura Forense · Universidad Iberoamericana Puebla</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="javascript.js"></script>
+</body>
+</html>
